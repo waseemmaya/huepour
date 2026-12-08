@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hue Pour: a bubbly colour-sort puzzle for iPhone</title>
+<meta name="description" content="Hue Pour is a relaxing, offline liquid colour-sort puzzle for iPhone. Tap a tube, pour the colours, fill every tube. 400 levels, daily rewards, colour packs and colour-blind symbols. Free, no account.">
+<meta name="theme-color" content="#5ED8E8">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hue Pour: pour, match, relax">
+<meta property="og:description" content="A bright, bubbly liquid colour-sort puzzle for iPhone. 4 worlds, 400 levels, works offline, no account.">
+<meta property="og:image" content="assets/icon-512.png">
+<meta property="og:image:alt" content="Hue Pour app icon">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hue Pour: pour, match, relax">
+<meta name="twitter:description" content="A bright, bubbly liquid colour-sort puzzle for iPhone. Free, offline, no account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Hue Pour","operatingSystem":"iOS","applicationCategory":"GameApplication","description":"An offline liquid colour-sort puzzle for iPhone.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{
+  --coral:#FF5A6E;--orange:#FFA23A;--yellow:#FFD93D;--lime:#8BE04E;--green:#2DC98A;--cyan:#22C7E8;--blue:#3D7BFF;--purple:#9B5CF6;--pink:#FF7AC8;
+  --ink:#06324A;--ink2:#2F5D78;--aqua:#7FF0E0;--sky:#8CCBFF;--card:#fff;
+  --r:32px;--shadow:0 10px 0 rgba(6,50,74,.06),0 22px 40px -12px rgba(6,70,110,.28);
+  --font:"Fredoka",ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:18px;line-height:1.55;color:var(--ink);background:#E9FBFF;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px;border-radius:12px}
+.skip{position:absolute;left:12px;top:-60px;background:#fff;padding:10px 18px;border-radius:999px;z-index:99;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,5.4vw,3.6rem)}
+h3{font-size:1.5rem;line-height:1.15}
+p{margin:0}
+.eyebrow{display:inline-block;background:#fff;color:var(--ink);font-weight:600;font-size:.95rem;padding:6px 16px;border-radius:999px;box-shadow:0 4px 0 rgba(6,50,74,.12);margin-bottom:16px;transform:rotate(-2deg)}
+.lead{font-size:1.2rem;color:var(--ink2);max-width:34em;margin-top:14px}
+section{position:relative}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+
+/* gummy buttons */
+.btn{--c1:#FFE56A;--c2:#FFC42B;--edge:#D69400;position:relative;display:inline-flex;align-items:center;gap:10px;font:700 1.2rem var(--font);color:var(--ink);text-decoration:none;padding:15px 30px;border-radius:999px;background:linear-gradient(var(--c1),var(--c2));box-shadow:0 7px 0 var(--edge),0 16px 24px -6px rgba(6,50,74,.35);transition:transform .12s,box-shadow .12s;cursor:pointer;border:0}
+.btn::after{content:"";position:absolute;left:12%;top:7%;width:46%;height:30%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.1));pointer-events:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--edge),0 6px 10px -4px rgba(6,50,74,.4)}
+.btn.coral{--c1:#FF8B99;--c2:#FF5A6E;--edge:#C73047;color:#fff;text-shadow:0 2px 0 rgba(120,10,30,.35)}
+.store{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:22px;padding:10px 24px 10px 18px;box-shadow:0 7px 0 #021c2c,0 16px 24px -6px rgba(6,50,74,.4);text-align:left;line-height:1.1}
+.store svg{width:30px;height:30px;flex:none}
+.store small{display:block;font-size:.78rem;font-weight:500;opacity:.9;letter-spacing:.02em}
+.store b{display:block;font-size:1.2rem;font-weight:600}
+
+/* header */
+header.top{position:absolute;inset:0 0 auto 0;z-index:10;padding:16px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.5rem;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:13px;box-shadow:0 4px 0 rgba(6,50,74,.2)}
+.nav ul{display:none;list-style:none;margin:0;padding:6px;gap:2px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 4px 0 rgba(6,50,74,.1)}
+.nav li a{display:block;text-decoration:none;font-weight:600;padding:8px 18px;border-radius:999px}
+.nav li a:hover{background:#fff}
+.pill{font-weight:600;font-size:.92rem;background:#fff;padding:7px 14px;border-radius:999px;box-shadow:0 4px 0 rgba(6,50,74,.12)}
+
+/* hero */
+.hero{background:radial-gradient(120% 80% at 80% 10%,#B8FFF2 0,transparent 55%),linear-gradient(170deg,#5EE6D2 0,#52CFEA 45%,#7DB8FF 100%);padding:110px 0 150px;overflow:hidden}
+.hero .wrap{display:grid;gap:44px;align-items:center}
+.hero h1{font-size:clamp(3.2rem,11vw,6.4rem);color:var(--ink)}
+.hero h1 .w{display:inline-block;color:#fff;text-shadow:0 5px 0 rgba(6,50,74,.22);transform:rotate(-3deg)}
+.hero h1 .w2{color:var(--yellow)}
+.hero .lead{color:#0B3E5C;font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:30px}
+.stickers{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.sticker{font-weight:700;font-size:.98rem;padding:8px 16px;border-radius:999px;background:#fff;border:3px dashed currentColor;box-shadow:0 4px 0 rgba(6,50,74,.14)}
+.sticker:nth-child(1){color:#C0233B;transform:rotate(-3deg)}
+.sticker:nth-child(2){color:#0A6B54;transform:rotate(2deg)}
+.sticker:nth-child(3){color:#6A32C9;transform:rotate(-2deg)}
+.sticker:nth-child(4){color:#1B55D6;transform:rotate(3deg)}
+.stage{display:flex;justify-content:center;position:relative}
+.wave{position:absolute;left:0;right:0;bottom:-1px;line-height:0;pointer-events:none}
+.wave svg{display:block;width:100%;height:clamp(50px,8vw,110px)}
+.wave.top{top:-1px;bottom:auto}
+
+/* bubbles */
+.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bubbles i{position:absolute;bottom:-12%;border-radius:50%;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.28) 12% 55%,rgba(255,255,255,.12) 100%);border:2px solid rgba(255,255,255,.55);animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}50%{transform:translate(18px,-60vh)}100%{transform:translate(-14px,-125vh);opacity:.1}}
+
+/* phone */
+.phone{position:relative;width:292px;height:594px;border-radius:52px;background:linear-gradient(145deg,#1A4A6B,#0A2A42);padding:11px;box-shadow:0 0 0 3px #fff,0 40px 60px -14px rgba(6,50,74,.55),0 14px 0 -2px rgba(6,50,74,.18);transform:rotate(3.5deg)}
+.phone::before{content:"";position:absolute;left:50%;top:18px;width:84px;height:22px;margin-left:-42px;border-radius:99px;background:#06202F;z-index:6}
+.screen{position:relative;height:100%;border-radius:42px;overflow:hidden;background:linear-gradient(180deg,#6BF0DC 0,#4FCBEE 55%,#6FA6FF 100%);display:flex;flex-direction:column}
+.hud{display:flex;justify-content:space-between;align-items:center;padding:46px 16px 0;font-weight:700;font-size:.9rem}
+.hud span{background:rgba(255,255,255,.85);padding:4px 12px;border-radius:99px;box-shadow:0 3px 0 rgba(6,50,74,.14)}
+.title-s{text-align:center;font-weight:700;font-size:1.05rem;margin-top:14px;color:var(--ink)}
+.board{position:relative;flex:1;display:flex;justify-content:center;align-items:flex-end;gap:11px;padding:0 12px 34px}
+.tube{position:relative;width:40px;height:132px;flex:none;border-radius:6px 6px 22px 22px;border:3px solid rgba(255,255,255,.9);background:rgba(255,255,255,.26);transform-origin:50% 0;transition:transform .55s cubic-bezier(.4,.1,.25,1);box-shadow:inset 0 -6px 10px rgba(255,255,255,.3),0 6px 0 rgba(6,50,74,.1)}
+.tube::before{content:"";position:absolute;left:-6px;right:-6px;top:-5px;height:9px;border-radius:99px;background:#fff;opacity:.95;z-index:2}
+.tube::after{content:"";position:absolute;left:5px;top:12px;width:5px;height:55%;border-radius:9px;background:rgba(255,255,255,.65);z-index:3}
+.tube.up{transform:translateY(-14px)}
+.tube.mv{z-index:5;transition-duration:.6s}
+.liq{position:absolute;inset:0;border-radius:2px 2px 17px 17px;overflow:hidden;display:flex;flex-direction:column-reverse}
+.L{flex:0 0 auto;height:25%;transition:height .7s ease-in-out;position:relative;box-shadow:inset 0 3px 0 rgba(255,255,255,.28)}
+.stream{position:absolute;width:7px;border-radius:5px;transform-origin:50% 0;transform:scaleY(0);opacity:0;transition:transform .25s ease-in,opacity .2s;z-index:4;pointer-events:none}
+.stream.on{transform:scaleY(1);opacity:1}
+.bar{display:flex;justify-content:center;gap:16px;padding:0 0 22px}
+.bar b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#FFE56A,#FFC42B);box-shadow:0 5px 0 #D69400;position:relative}
+.bar b:nth-child(2){background:linear-gradient(#9FE8FF,#2EC1EA);box-shadow:0 5px 0 #0F8FB5}
+.bar b:nth-child(3){background:linear-gradient(#FF9CA9,#FF5A6E);box-shadow:0 5px 0 #C73047}
+.bar svg{width:22px;height:22px}
+.win{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;background:rgba(255,255,255,.35);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20;text-align:center}
+.win.show{opacity:1}
+.win strong{font-size:2.3rem;font-weight:700;color:#fff;text-shadow:0 4px 0 #D69400,0 7px 14px rgba(6,50,74,.3);transform:scale(.4);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.win.show strong{transform:scale(1) rotate(-3deg)}
+.win .stars{display:flex;gap:4px}
+.win .stars svg{width:54px;height:54px;transform:scale(0) rotate(-60deg);transition:transform .5s cubic-bezier(.2,1.7,.4,1)}
+.win.show .stars svg{transform:scale(1) rotate(0)}
+.win.show .stars svg:nth-child(1){transition-delay:.15s;transform:scale(1) rotate(-12deg)}
+.win.show .stars svg:nth-child(2){transition-delay:.3s;margin-top:-14px}
+.win.show .stars svg:nth-child(3){transition-delay:.45s;transform:scale(1) rotate(12deg)}
+.conf{position:absolute;left:50%;top:48%;width:10px;height:10px;border-radius:3px;z-index:21;animation:conf 1.3s ease-out forwards}
+@keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.dots-note{position:absolute;right:-16px;bottom:56px;z-index:7}
+.float-card{position:absolute;background:#fff;border-radius:22px;padding:10px 16px;font-weight:700;box-shadow:var(--shadow);z-index:7;display:flex;align-items:center;gap:8px;font-size:1rem}
+.fc1{left:-42px;top:110px;transform:rotate(-6deg)}
+.fc2{right:-34px;bottom:110px;transform:rotate(5deg)}
+.float-card svg{width:26px;height:26px}
+
+/* soft sections */
+.pad{padding:96px 0}
+.white{background:#fff}
+.how{background:linear-gradient(#E9FBFF,#fff 40%)}
+.steps{display:grid;gap:26px;margin-top:54px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:30px}
+.step{position:relative;padding-top:48px;text-align:center}
+.step .num{position:absolute;top:-30px;left:50%;margin-left:-32px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.9rem;font-weight:700;color:var(--ink);background:linear-gradient(#FFE56A,#FFC42B);box-shadow:0 6px 0 #D69400,0 12px 16px -4px rgba(6,50,74,.3)}
+.step:nth-child(2) .num{background:linear-gradient(#A6F07A,#5CCB2E);box-shadow:0 6px 0 #3A9A16,0 12px 16px -4px rgba(6,50,74,.3)}
+.step:nth-child(3) .num{background:linear-gradient(#FFA0AD,#FF5A6E);box-shadow:0 6px 0 #C73047,0 12px 16px -4px rgba(6,50,74,.3);color:#fff}
+.step svg.ill{width:100%;max-width:210px;height:150px;margin:6px auto 14px;display:block}
+.step p{color:var(--ink2);margin-top:8px}
+.rule{margin:36px auto 0;max-width:640px;text-align:center;font-weight:500;color:var(--ink2);background:#FFF6CF;border-radius:24px;padding:14px 22px;border:3px dashed #FFC42B}
+
+.feat{background:linear-gradient(#fff,#FFF7E3 55%,#FFE9F4)}
+.grid{display:grid;gap:22px;margin-top:48px;grid-template-columns:1fr}
+.f{padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .2s}
+.f:hover{transform:translateY(-6px) rotate(-.6deg)}
+.f p{color:var(--ink2);font-size:1.02rem;line-height:1.45}
+.ico{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),inset 0 4px 0 rgba(255,255,255,.5)}
+.ico svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
+
+.worlds{background:linear-gradient(#FFE9F4,#EFE6FF 70%,#E5F3FF)}
+.wgrid{display:grid;gap:26px;margin-top:50px}
+.world{position:relative;overflow:hidden;border-radius:36px;padding:28px 28px 24px;color:var(--ink);box-shadow:0 10px 0 rgba(6,50,74,.12),0 24px 36px -12px rgba(6,50,74,.35);min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+.world::before{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.28)}
+.world::after{content:"";position:absolute;left:-30px;bottom:-60px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.18)}
+.world h3{font-size:2.2rem;position:relative}
+.world .lv{position:relative;display:inline-block;background:#fff;border-radius:999px;font-weight:700;padding:5px 16px;font-size:1rem;box-shadow:0 4px 0 rgba(6,50,74,.15);margin-top:8px}
+.world p{position:relative;margin-top:10px;font-weight:500;max-width:22em}
+.mini{position:relative;display:flex;gap:7px;align-items:flex-end;margin-top:16px}
+.mini i{display:flex;flex-direction:column-reverse;width:24px;height:54px;border-radius:4px 4px 12px 12px;border:2.5px solid rgba(255,255,255,.95);background:rgba(255,255,255,.3);overflow:hidden}
+.mini i b{display:block;height:25%}
+.w-easy{background:linear-gradient(150deg,#C4F57F,#43D69A)}
+.w-med{background:linear-gradient(150deg,#FFEA70,#FFA23A)}
+.w-hard{background:linear-gradient(150deg,#FF9AA5,#FF6FA8)}
+.w-exp{background:linear-gradient(150deg,#C09BFF,#4F86FF);color:var(--ink)}
+
+.mapsec{background:linear-gradient(#E5F3FF,#A9E6F7 60%,#7FDCEB);padding:96px 0 130px;overflow:hidden}
+.mapsec .wrap{display:grid;gap:30px;align-items:center}
+.mapbox{background:linear-gradient(#C4F3FF,#9BE0F5);border-radius:44px;border:6px solid #fff;box-shadow:var(--shadow);max-width:400px;width:100%;margin:0 auto;padding:14px 8px 10px;position:relative;overflow:hidden;transform:rotate(-1.5deg)}
+.map-svg{display:block;width:100%;height:auto}
+.map-num{font:700 28px var(--font)}
+.map-lbl{font:600 13px var(--font);fill:#06324A}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.15}}
+.checks{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.checks li::before{content:"";flex:none;width:28px;height:28px;margin-top:1px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306324A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 3px 0 #54B21E}
+
+.packs{background:linear-gradient(#7FDCEB,#E9FBFF 30%,#fff);padding-top:70px}
+.pgrid{display:grid;gap:24px;margin-top:48px}
+.pack{text-align:center;padding:26px 22px 28px}
+.pack .tubes{display:flex;justify-content:center;gap:10px;margin:0 0 18px;padding:18px 10px 14px;border-radius:26px;align-items:flex-end}
+.pack .tubes i{display:flex;flex-direction:column-reverse;width:34px;height:84px;border-radius:5px 5px 17px 17px;border:3px solid #fff;background:rgba(255,255,255,.4);overflow:hidden;box-shadow:0 4px 0 rgba(6,50,74,.12)}
+.pack .tubes b{display:grid;place-items:center;height:25%;font-size:0}
+.pack .tubes b svg{width:9px;height:9px;fill:rgba(255,255,255,.95);stroke:rgba(6,50,74,.4);stroke-width:1}
+.pack .tag{display:inline-block;margin-top:8px;font-weight:600;font-size:.88rem;padding:3px 12px;border-radius:99px;background:#E9FBFF}
+.pack p{color:var(--ink2);font-size:1rem;margin-top:6px}
+.cb{margin-top:34px;display:grid;gap:18px;align-items:center;background:linear-gradient(120deg,#EFE6FF,#FFE9F4);padding:28px}
+.cb .lead{margin-left:0!important}
+.cb .sw{display:flex;gap:10px;flex-wrap:wrap}
+.cb .sw span{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),0 5px 0 rgba(6,50,74,.12)}
+.cb .sw svg{width:24px;height:24px;fill:#fff;stroke:rgba(6,50,74,.55);stroke-width:1.2;stroke-linejoin:round}
+
+.daily{background:linear-gradient(#fff,#FFF3D1 45%,#FFE0A8);overflow:hidden}
+.ladder{align-items:start;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+.day{background:#fff;border-radius:24px;padding:12px 6px 14px;text-align:center;font-weight:600;font-size:.9rem;box-shadow:0 6px 0 rgba(6,50,74,.08),0 14px 22px -10px rgba(6,50,74,.3)}
+.day svg{display:block;margin:6px auto 4px;width:44px;height:44px}
+.day.on{background:linear-gradient(#FFF3B0,#FFD93D);transform:rotate(-3deg) scale(1.05)}
+.day.chest{grid-column:span 4;display:flex;align-items:center;justify-content:center;gap:16px;background:linear-gradient(#FFB766,#FF8A1F);color:var(--ink);font-size:1.15rem;padding:16px}
+.day.chest svg{margin:0;width:70px;height:70px}
+.dgrid{display:grid;gap:34px;align-items:center}
+.wiggle{animation:wig 3s ease-in-out infinite}
+@keyframes wig{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-6deg)}76%{transform:rotate(6deg)}84%{transform:rotate(-4deg)}92%{transform:rotate(3deg)}}
+
+.faq{background:linear-gradient(#FFE0A8,#FFF3D1 10%,#fff 25%);padding-top:110px}
+.qs{max-width:780px;margin:44px auto 0;display:grid;gap:14px}
+details{background:#fff;border-radius:26px;box-shadow:0 6px 0 rgba(6,50,74,.08),0 14px 24px -12px rgba(6,50,74,.3);border:3px solid #E1F6FB;overflow:hidden}
+details[open]{border-color:var(--cyan)}
+summary{list-style:none;cursor:pointer;font-weight:600;font-size:1.18rem;padding:18px 66px 18px 24px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;background:linear-gradient(#FFE56A,#FFC42B);box-shadow:0 3px 0 #D69400;display:grid;place-items:center;font-size:1.6rem;font-weight:700;line-height:1;transition:transform .2s}
+details[open] summary::after{content:"\2212";transform:rotate(180deg)}
+details p{padding:0 24px 22px;color:var(--ink2)}
+
+.cta{background:linear-gradient(170deg,#5EE6D2,#52CFEA 50%,#7DB8FF);padding:130px 0 150px;text-align:center;overflow:hidden}
+.cta h2{font-size:clamp(2.6rem,8vw,5rem)}
+.cta .lead{color:#0B3E5C;margin-left:auto;margin-right:auto;font-weight:500}
+.cta .ctas{justify-content:center}
+.cta img.ic{width:120px;height:120px;border-radius:32px;box-shadow:0 8px 0 rgba(6,50,74,.2),0 24px 30px -10px rgba(6,50,74,.4);transform:rotate(-6deg);margin-bottom:22px;border:5px solid #fff}
+footer{background:#7DB8FF;padding:10px 0 46px;text-align:center;color:var(--ink);font-weight:500}
+footer a{font-weight:600}
+footer .links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.z{position:relative;z-index:2}
+.hero .wrap,.mapsec .wrap,.dgrid,.grid,.steps,.wgrid,.pgrid,.cb{grid-template-columns:minmax(0,1fr)}
+.wrap>*,.dgrid>*{min-width:0}
+
+.content-in{opacity:1}
+
+@media (min-width:720px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr);gap:30px}
+  .wgrid{grid-template-columns:repeat(2,1fr)}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .cb{grid-template-columns:1fr auto}
+  .ladder{grid-template-columns:repeat(7,1fr)}
+  .day.chest{grid-column:auto;flex-direction:column;gap:2px}
+  .day.chest svg{width:52px;height:52px}
+}
+@media (min-width:960px){
+  .nav ul{display:flex}
+  .hero .wrap{grid-template-columns:1.1fr .9fr}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .wgrid{grid-template-columns:repeat(4,1fr)}
+  .pgrid{grid-template-columns:repeat(4,1fr)}
+  .mapsec .wrap{grid-template-columns:1fr 1fr;gap:70px}
+  .dgrid{grid-template-columns:1fr 1fr;gap:60px}
+  .hero{padding-top:130px}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .pad{padding:72px 0}
+  .fc1{left:-6px;top:auto;bottom:90px}.fc2{right:-6px;bottom:40px}
+  .pill{display:none}
+  .hero .wrap{text-align:center}
+  .hero .lead{margin-left:auto;margin-right:auto}
+  .ctas,.stickers{justify-content:center}
+  .phone{transform:rotate(2deg) scale(.94)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .bubbles{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Hue Pour home"><img src="assets/icon-512.png" alt="" width="44" height="44">Hue Pour</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#how">How to play</a></li><li><a href="#worlds">Worlds</a></li><li><a href="#packs">Colours</a></li><li><a href="#rewards">Rewards</a></li><li><a href="#faq">FAQ</a></li>
+    </ul></nav>
+    <span class="pill">Coming soon to iPhone</span>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="bubbles" aria-hidden="true"></div>
+  <div class="wrap z">
+    <div>
+      <span class="eyebrow">A liquid colour-sort puzzle</span>
+      <h1>Pour. Match. <span class="w">Ahh</span><span class="w w2">.</span></h1>
+      <p class="lead">Tap a tube, tap another, and pour the colours until every tube is one glorious shade. Juicy, calm and totally offline.</p>
+      <div class="ctas">
+        <span class="store" role="img" aria-label="Coming soon to the App Store">
+          <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.300 0 2.100-1.100 2.800-2.300.9-1.300 1.300-2.500 1.300-2.600-.1 0-2.500-1-2.500-3.800zM14.200 5.800c.6-.8 1.100-1.800.9-2.800-.9 0-2 .6-2.700 1.400-.6.700-1.100 1.700-.9 2.700 1 .1 2-.5 2.700-1.300z"/></svg>
+          <span><small>Coming soon to the</small><b>App Store</b></span>
+        </span>
+        <a class="btn" href="#how">See how it plays</a>
+      </div>
+      <div class="stickers" aria-label="Highlights"><span class="sticker">Free to play</span><span class="sticker">Works offline</span><span class="sticker">No account</span><span class="sticker">400 levels</span></div>
+    </div>
+    <div class="stage">
+      <div class="float-card fc1" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9.5 16.5,14 18.3,21.5 12,17.5 5.7,21.5 7.5,14 2,9.5 9,9" fill="#FFD93D" stroke="#E08A00" stroke-width="1.5" stroke-linejoin="round"/></svg>Sooo satisfying</div>
+      <div class="float-card fc2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4" fill="none" stroke="#22C7E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Soft haptics</div>
+      <div class="phone" role="img" aria-label="Animated demo of Hue Pour: tubes of coloured liquid are poured one into another until each tube holds a single colour.">
+        <div class="screen">
+          <div class="hud"><span>Level 12</span><span>Moves <output id="mv">0</output></span></div>
+          <div class="title-s" aria-hidden="true">Tap a tube</div>
+          <div class="board" id="board" aria-hidden="true"></div>
+          <div class="bar" aria-hidden="true">
+            <b><svg viewBox="0 0 24 24" fill="none" stroke="#06324A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 010 12" transform="translate(0 -6)"/></svg></b>
+            <b><svg viewBox="0 0 24 24" fill="none" stroke="#06324A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-4 10.500c.700.700 1 1.500 1 2.500h6c0-1 .300-1.800 1-2.500A6 6 0 0012 3z"/></svg></b>
+            <b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></b>
+          </div>
+          <div class="win" id="win" aria-hidden="true">
+            <div class="stars"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></div>
+            <strong>Solved!</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wave"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#E9FBFF" d="M0 70c120 40 240 40 360 10s240-50 360-30 240 60 360 50 240-50 360-40v60H0z"/></svg></div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="st" viewBox="0 0 24 24"><polygon points="12,1.5 15.2,8.6 22.5,9.2 17,14.2 18.7,22 12,18 5.3,22 7,14.2 1.5,9.2 8.8,8.6" fill="#FFD93D" stroke="#E08A00" stroke-width="1.6" stroke-linejoin="round"/></symbol></defs></svg>
+
+<section class="how pad" id="how">
+  <div class="wrap center">
+    <span class="eyebrow">How to play</span>
+    <h2>Three taps to ahh</h2>
+    <p class="lead">No timers, no pressure. Just you and a bunch of very pourable colours.</p>
+    <div class="steps">
+      <article class="card step">
+        <span class="num" aria-hidden="true">1</span>
+        <svg class="ill" viewBox="0 0 210 150" role="img" aria-label="A finger tapping a tube of mixed colours"><g><rect x="75" y="14" width="60" height="124" rx="10" ry="30" fill="#E9FBFF" stroke="#8ED6EA" stroke-width="5"/><path d="M80 112h50v10a22 22 0 01-22 18h-6a22 22 0 01-22-18z" fill="#3D7BFF"/><rect x="80" y="88" width="50" height="24" fill="#FF5A6E"/><rect x="80" y="64" width="50" height="24" fill="#8BE04E"/><rect x="80" y="40" width="50" height="24" fill="#FFD93D"/><rect x="68" y="8" width="74" height="14" rx="7" fill="#fff" stroke="#8ED6EA" stroke-width="4"/></g><circle cx="150" cy="60" r="26" fill="#FFD93D" opacity=".5"/><path d="M150 54v40q0 10 10 10h10q10 0 10-10V80q0-6-6-6h-4q0-8-8-8t-8 8z" fill="#fff" stroke="#06324A" stroke-width="3.500" stroke-linejoin="round" transform="translate(-8 -6)"/></svg>
+        <h3>Tap a tube</h3>
+        <p>Pick the tube whose top colour you want to move. It hops up, ready to pour.</p>
+      </article>
+      <article class="card step">
+        <span class="num" aria-hidden="true">2</span>
+        <svg class="ill" viewBox="0 0 210 150" role="img" aria-label="Liquid pouring from one tube into another"><g transform="rotate(38 62 30)"><rect x="35" y="14" width="54" height="108" rx="10" ry="26" fill="#E9FBFF" stroke="#8ED6EA" stroke-width="5"/><path d="M40 92h44v8a20 20 0 01-20 16 20 20 0 01-24-16z" fill="#3D7BFF"/><rect x="40" y="62" width="44" height="30" fill="#FF5A6E"/></g><path d="M112 78q4 20 4 36" stroke="#FF5A6E" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="100" y="84" width="54" height="60" rx="8" ry="22" fill="#E9FBFF" stroke="#8ED6EA" stroke-width="5" transform="translate(30 0)"/><path d="M135 118h44v8a20 20 0 01-20 16 20 20 0 01-24-16z" fill="#FF5A6E"/><rect x="135" y="100" width="44" height="18" fill="#FF5A6E"/></svg>
+        <h3>Pour it</h3>
+        <p>Tap a second tube. Colours flow onto the same colour, or into an empty tube. Tubes hold four.</p>
+      </article>
+      <article class="card step">
+        <span class="num" aria-hidden="true">3</span>
+        <svg class="ill" viewBox="0 0 210 150" role="img" aria-label="Three sorted tubes and a gold star"><g stroke="#8ED6EA" stroke-width="4"><rect x="22" y="60" width="44" height="78" rx="8" ry="20" fill="#FF5A6E"/><rect x="82" y="60" width="44" height="78" rx="8" ry="20" fill="#8BE04E"/><rect x="142" y="60" width="44" height="78" rx="8" ry="20" fill="#3D7BFF"/></g><use href="#st" x="62" y="0" width="86" height="64"/></svg>
+        <h3>Sort &amp; shine</h3>
+        <p>Make every tube a single colour to win stars, coins and a happy little burst.</p>
+      </article>
+    </div>
+    <p class="rule">Stuck? Undo is unlimited and free, hints are there when you need them, and a spare tube can save the day.</p>
+  </div>
+  <div class="wave" style="bottom:-1px"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 40c160 60 320 50 480 10s320-30 480 10 320 40 480 0v60H0z" transform="translate(0 0)"/></svg></div>
+</section>
+
+<section class="feat pad" id="features">
+  <div class="wrap center">
+    <span class="eyebrow">Made to feel good</span>
+    <h2>Packed with comfy stuff</h2>
+    <p class="lead">Everything a cosy puzzle needs, nothing that gets in the way.</p>
+    <div class="grid" style="text-align:left">
+      <article class="card f"><span class="ico" style="background:linear-gradient(#FFB766,#FF8A1F)"><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 010 6h-3"/></svg></span><h3>Unlimited undo</h3><p>Oops? Rewind as many pours as you like. Experiment freely.</p></article>
+      <article class="card f"><span class="ico" style="background:linear-gradient(#FFE56A,#F5B700)"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-4 10.500c.700.700 1 1.500 1 2.500h6c0-1 .300-1.800 1-2.500A6 6 0 0012 3z"/></svg></span><h3>Helpful hints</h3><p>A gentle nudge towards a good next pour when you are stuck.</p></article>
+      <article class="card f"><span class="ico" style="background:linear-gradient(#A6F07A,#2DC98A)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><h3>Extra tube</h3><p>Need breathing room? Add a spare tube and untangle the mix.</p></article>
+      <article class="card f"><span class="ico" style="background:linear-gradient(#C09BFF,#7A3DE8)"><svg viewBox="0 0 24 24"><circle cx="6.500" cy="7" r="3.200"/><rect x="13" y="4" width="6.500" height="6.500" rx="1"/><path d="M7 20l-3.500-6h7zM16.500 13.500l3.500 3.500-3.500 3.500-3.500-3.500z"/></svg></span><h3>Colour-blind symbols</h3><p>Switch on a shape for every colour so nothing ever looks alike.</p></article>
+      <article class="card f"><span class="ico" style="background:linear-gradient(#FF9CA9,#FF5A6E)"><svg viewBox="0 0 24 24"><path d="M3 9v6M7 6v12M11 9v6"/><path d="M15 8c2.500 2.500 2.500 5.500 0 8M18.500 5.500c4 4 4 9 0 13"/></svg></span><h3>Haptics &amp; soft sounds</h3><p>Gentle taps and splashy blips. Both can be switched off.</p></article>
+      <article class="card f"><span class="ico" style="background:linear-gradient(#9FE8FF,#22A9D8)"><svg viewBox="0 0 24 24"><path d="M3 9a13 13 0 0118 0M6 12.500a8.500 8.500 0 0112 0M9.500 16a3.500 3.500 0 015 0"/><path d="M4 4l16 16"/></svg></span><h3>Works offline</h3><p>Planes, trains, tunnels. Play anywhere, no connection needed.</p></article>
+      <article class="card f"><span class="ico" style="background:linear-gradient(#FF9AD6,#F25BAE)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/><path d="M4 4l16 16"/></svg></span><h3>No account</h3><p>No sign-up, no email, no fuss. Open the app and start pouring.</p></article>
+      <article class="card f"><span class="ico" style="background:linear-gradient(#8FB4FF,#3D7BFF)"><svg viewBox="0 0 24 24"><path d="M3 12.500V4h8.500L21 13.500 13.500 21z"/><circle cx="8" cy="8.500" r="1.500"/></svg></span><h3>Free with ads</h3><p>Free to play with banner and between-level ads. Optional rewarded videos earn extras.</p></article>
+    </div>
+  </div>
+  <div class="wave"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFE9F4" d="M0 60c180-50 300-40 480 0s300 50 480 10 340-40 480 10v40H0z"/></svg></div>
+</section>
+
+<section class="worlds pad" id="worlds">
+  <div class="wrap center">
+    <span class="eyebrow">Four worlds</span>
+    <h2>Easy peasy to brain-squeezy</h2>
+    <p class="lead">Four worlds, a hundred levels each. Start gentle, and climb when you are ready.</p>
+    <div class="wgrid" style="text-align:left">
+      <article class="world w-easy"><div><h3>Easy</h3><span class="lv">100 levels</span><p>Warm up with a few colours and lots of room to pour.</p></div><div class="mini" aria-hidden="true"><i><b style="background:#FF5A6E"></b><b style="background:#FF5A6E"></b><b style="background:#FFD93D"></b></i><i><b style="background:#FFD93D"></b><b style="background:#FFD93D"></b></i><i></i></div></article>
+      <article class="world w-med"><div><h3>Medium</h3><span class="lv">100 levels</span><p>More colours, tighter tubes, and sneaky mixes.</p></div><div class="mini" aria-hidden="true"><i><b style="background:#3D7BFF"></b><b style="background:#FF5A6E"></b><b style="background:#8BE04E"></b><b style="background:#3D7BFF"></b></i><i><b style="background:#8BE04E"></b><b style="background:#8BE04E"></b><b style="background:#3D7BFF"></b></i><i><b style="background:#FF5A6E"></b></i><i></i></div></article>
+      <article class="world w-hard"><div><h3>Hard</h3><span class="lv">100 levels</span><p>Deep stacks, few spare tubes. Think a few pours ahead.</p></div><div class="mini" aria-hidden="true"><i><b style="background:#9B5CF6"></b><b style="background:#22C7E8"></b><b style="background:#FFA23A"></b><b style="background:#9B5CF6"></b></i><i><b style="background:#FFA23A"></b><b style="background:#22C7E8"></b><b style="background:#9B5CF6"></b><b style="background:#FFA23A"></b></i><i><b style="background:#22C7E8"></b><b style="background:#FFA23A"></b></i><i></i></div></article>
+      <article class="world w-exp"><div><h3>Expert</h3><span class="lv">100 levels</span><p>The big brain world. Twelve colours of delicious chaos.</p></div><div class="mini" aria-hidden="true"><i><b style="background:#FF7AC8"></b><b style="background:#2DC98A"></b><b style="background:#FFD93D"></b><b style="background:#FF5A6E"></b></i><i><b style="background:#3D7BFF"></b><b style="background:#FF7AC8"></b><b style="background:#8BE04E"></b><b style="background:#9B5CF6"></b></i><i><b style="background:#22C7E8"></b><b style="background:#FFA23A"></b><b style="background:#2DC98A"></b></i><i><b style="background:#FFD93D"></b></i></div></article>
+    </div>
+  </div>
+  <div class="wave"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#E5F3FF" d="M0 50c200 60 380 40 560 0s360-40 520 10 260 40 360 10v50H0z"/></svg></div>
+</section>
+
+<section class="mapsec" id="map">
+  <div class="bubbles" aria-hidden="true"></div>
+  <div class="wrap z">
+    <div class="mapbox">
+      <svg class="map-svg" viewBox="0 0 360 1100" role="img" aria-labelledby="mapt mapd"><title id="mapt">The Hue Pour level map</title><desc id="mapd">A winding path of numbered level circles with stars underneath and a treasure chest every five levels.</desc>
+<defs><linearGradient id="gDone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B6F06E"/><stop offset="1" stop-color="#6FD43E"/></linearGradient><linearGradient id="gCur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE56A"/><stop offset="1" stop-color="#FFB92E"/></linearGradient><linearGradient id="gChest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB766"/><stop offset="1" stop-color="#FF8A1F"/></linearGradient></defs>
+<path d="M100,80 C100,126.0 260,126.0 260,172 C260,218.0 110,218.0 110,264 C110,310.0 255,310.0 255,356 C255,402.0 120,402.0 120,448 C120,494.0 262,494.0 262,540 C262,586.0 105,586.0 105,632 C105,678.0 250,678.0 250,724 C250,770.0 115,770.0 115,816 C115,862.0 258,862.0 258,908 C258,954.0 150,954.0 150,1000" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="16" stroke-linecap="round"/>
+<path d="M100,80 C100,126.0 260,126.0 260,172 C260,218.0 110,218.0 110,264 C110,310.0 255,310.0 255,356 C255,402.0 120,402.0 120,448 C120,494.0 262,494.0 262,540 C262,586.0 105,586.0 105,632 C105,678.0 250,678.0 250,724 C250,770.0 115,770.0 115,816 C115,862.0 258,862.0 258,908 C258,954.0 150,954.0 150,1000" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 13"/>
+<circle cx="100" cy="85" r="32" fill="#0B3350" opacity=".14"/><circle cx="100" cy="80" r="32" fill="url(#gDone)" stroke="#fff" stroke-width="5"/>
+<path d="M80,70 q8,-12 22,-13" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round" fill="none"/>
+<text x="100" y="89" text-anchor="middle" class="map-num" fill="#06324A">1</text>
+<polygon points="78.0,121.0 80.4,126.7 86.6,127.2 81.9,131.3 83.3,137.3 78.0,134.1 72.7,137.3 74.1,131.3 69.4,127.2 75.6,126.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="100.0,121.0 102.4,126.7 108.6,127.2 103.9,131.3 105.3,137.3 100.0,134.1 94.7,137.3 96.1,131.3 91.4,127.2 97.6,126.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="122.0,121.0 124.4,126.7 130.6,127.2 125.9,131.3 127.3,137.3 122.0,134.1 116.7,137.3 118.1,131.3 113.4,127.2 119.6,126.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="260" cy="177" r="32" fill="#0B3350" opacity=".14"/><circle cx="260" cy="172" r="32" fill="url(#gDone)" stroke="#fff" stroke-width="5"/>
+<path d="M240,162 q8,-12 22,-13" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round" fill="none"/>
+<text x="260" y="181" text-anchor="middle" class="map-num" fill="#06324A">2</text>
+<polygon points="238.0,213.0 240.4,218.7 246.6,219.2 241.9,223.3 243.3,229.3 238.0,226.1 232.7,229.3 234.1,223.3 229.4,219.2 235.6,218.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="260.0,213.0 262.4,218.7 268.6,219.2 263.9,223.3 265.3,229.3 260.0,226.1 254.7,229.3 256.1,223.3 251.4,219.2 257.6,218.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="282.0,213.0 284.4,218.7 290.6,219.2 285.9,223.3 287.3,229.3 282.0,226.1 276.7,229.3 278.1,223.3 273.4,219.2 279.6,218.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="110" cy="269" r="32" fill="#0B3350" opacity=".14"/><circle cx="110" cy="264" r="32" fill="url(#gDone)" stroke="#fff" stroke-width="5"/>
+<path d="M90,254 q8,-12 22,-13" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round" fill="none"/>
+<text x="110" y="273" text-anchor="middle" class="map-num" fill="#06324A">3</text>
+<polygon points="88.0,305.0 90.4,310.7 96.6,311.2 91.9,315.3 93.3,321.3 88.0,318.1 82.7,321.3 84.1,315.3 79.4,311.2 85.6,310.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110.0,305.0 112.4,310.7 118.6,311.2 113.9,315.3 115.3,321.3 110.0,318.1 104.7,321.3 106.1,315.3 101.4,311.2 107.6,310.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="132.0,305.0 134.4,310.7 140.6,311.2 135.9,315.3 137.3,321.3 132.0,318.1 126.7,321.3 128.1,315.3 123.4,311.2 129.6,310.7" fill="#CFE9F7" stroke="#9CC7DD" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="255" cy="361" r="32" fill="#0B3350" opacity=".14"/><circle cx="255" cy="356" r="32" fill="url(#gDone)" stroke="#fff" stroke-width="5"/>
+<path d="M235,346 q8,-12 22,-13" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round" fill="none"/>
+<text x="255" y="365" text-anchor="middle" class="map-num" fill="#06324A">4</text>
+<polygon points="233.0,397.0 235.4,402.7 241.6,403.2 236.9,407.3 238.3,413.3 233.0,410.1 227.7,413.3 229.1,407.3 224.4,403.2 230.6,402.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="255.0,397.0 257.4,402.7 263.6,403.2 258.9,407.3 260.3,413.3 255.0,410.1 249.7,413.3 251.1,407.3 246.4,403.2 252.6,402.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="277.0,397.0 279.4,402.7 285.6,403.2 280.9,407.3 282.3,413.3 277.0,410.1 271.7,413.3 273.1,407.3 268.4,403.2 274.6,402.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<g transform="translate(120 448)"><ellipse cx="0" cy="40" rx="30" ry="5" fill="#0B3350" opacity=".12"/>
+<rect x="-32" y="-26" width="64" height="58" rx="16" fill="url(#gChest)" stroke="#fff" stroke-width="5"/>
+<path d="M-32,-4 H32" stroke="#C76A00" stroke-width="5"/><rect x="-8" y="-12" width="16" height="22" rx="6" fill="#FFD93D" stroke="#C76A00" stroke-width="3"/><circle cx="0" cy="-1" r="3" fill="#C76A00"/>
+<path d="M-24,-20 q10,-6 20,-6" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+<text x="120" y="506" text-anchor="middle" class="map-lbl">Treasure chest</text>
+<circle cx="262" cy="545" r="32" fill="#0B3350" opacity=".14"/><circle cx="262" cy="540" r="32" fill="url(#gDone)" stroke="#fff" stroke-width="5"/>
+<path d="M242,530 q8,-12 22,-13" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round" fill="none"/>
+<text x="262" y="549" text-anchor="middle" class="map-num" fill="#06324A">6</text>
+<polygon points="240.0,581.0 242.4,586.7 248.6,587.2 243.9,591.3 245.3,597.3 240.0,594.0 234.7,597.3 236.1,591.3 231.4,587.2 237.6,586.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="262.0,581.0 264.4,586.7 270.6,587.2 265.9,591.3 267.3,597.3 262.0,594.0 256.7,597.3 258.1,591.3 253.4,587.2 259.6,586.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="284.0,581.0 286.4,586.7 292.6,587.2 287.9,591.3 289.3,597.3 284.0,594.0 278.7,597.3 280.1,591.3 275.4,587.2 281.6,586.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="105" cy="637" r="32" fill="#0B3350" opacity=".14"/><circle cx="105" cy="632" r="32" fill="url(#gDone)" stroke="#fff" stroke-width="5"/>
+<path d="M85,622 q8,-12 22,-13" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round" fill="none"/>
+<text x="105" y="641" text-anchor="middle" class="map-num" fill="#06324A">7</text>
+<polygon points="83.0,673.0 85.4,678.7 91.6,679.2 86.9,683.3 88.3,689.3 83.0,686.0 77.7,689.3 79.1,683.3 74.4,679.2 80.6,678.7" fill="#FFD93D" stroke="#E08A00" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="105.0,673.0 107.4,678.7 113.6,679.2 108.9,683.3 110.3,689.3 105.0,686.0 99.7,689.3 101.1,683.3 96.4,679.2 102.6,678.7" fill="#CFE9F7" stroke="#9CC7DD" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="127.0,673.0 129.4,678.7 135.6,679.2 130.9,683.3 132.3,689.3 127.0,686.0 121.7,689.3 123.1,683.3 118.4,679.2 124.6,678.7" fill="#CFE9F7" stroke="#9CC7DD" stroke-width="1.2" stroke-linejoin="round"/>
+<circle class="pulse" cx="250" cy="724" r="36" fill="#FFD93D" opacity=".5"/>
+<circle cx="250" cy="729" r="32" fill="#0B3350" opacity=".14"/><circle cx="250" cy="724" r="32" fill="url(#gCur)" stroke="#fff" stroke-width="5"/>
+<path d="M230,714 q8,-12 22,-13" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round" fill="none"/>
+<text x="250" y="733" text-anchor="middle" class="map-num" fill="#06324A">8</text>
+<circle cx="115" cy="821" r="32" fill="#0B3350" opacity=".14"/><circle cx="115" cy="816" r="32" fill="#CFE9F7" stroke="#fff" stroke-width="5"/>
+<path d="M95,806 q8,-12 22,-13" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round" fill="none"/>
+<text x="115" y="825" text-anchor="middle" class="map-num" fill="#3B6A86">9</text>
+<g transform="translate(258 908)"><ellipse cx="0" cy="40" rx="30" ry="5" fill="#0B3350" opacity=".12"/>
+<rect x="-32" y="-26" width="64" height="58" rx="16" fill="#CFE9F7" stroke="#fff" stroke-width="5"/>
+<path d="M-32,-4 H32" stroke="#9CC7DD" stroke-width="5"/><rect x="-8" y="-12" width="16" height="22" rx="6" fill="#FFD93D" stroke="#C76A00" stroke-width="3"/><circle cx="0" cy="-1" r="3" fill="#C76A00"/>
+<path d="M-24,-20 q10,-6 20,-6" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+<text x="258" y="966" text-anchor="middle" class="map-lbl">Treasure chest</text>
+<circle cx="150" cy="1005" r="32" fill="#0B3350" opacity=".14"/><circle cx="150" cy="1000" r="32" fill="#CFE9F7" stroke="#fff" stroke-width="5"/>
+<path d="M130,990 q8,-12 22,-13" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round" fill="none"/>
+<text x="150" y="1009" text-anchor="middle" class="map-num" fill="#3B6A86">11</text>
+</svg>
+    </div>
+    <div>
+      <span class="eyebrow">The level map</span>
+      <h2>Follow the winding path</h2>
+      <p class="lead">Every win lights up the next bubble on a twisty trail. Earn up to three stars a level, and replay any time to polish them.</p>
+      <ul class="checks">
+        <li>400 hand-tuned-feeling levels, 100 in each world</li>
+        <li>A treasure chest waiting every 5 levels</li>
+        <li>Quick levels at first, so wins come fast</li>
+        <li>Every level is checked to be solvable</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wave"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#7FDCEB" d="M0 20c180 60 360 60 540 20s340-40 520 0 260 40 380 10v90H0z"/></svg></div>
+</section>
+
+<section class="packs pad" id="packs">
+  <div class="wrap center">
+    <span class="eyebrow">Colour packs</span>
+    <h2>Pick your flavour</h2>
+    <p class="lead">Swap the whole palette to match your mood. Unlock new packs with the coins you earn.</p>
+    <div class="pgrid">
+      <article class="card pack"><div class="tubes" style="background:linear-gradient(#E9FBFF,#C8F1FA)" role="img" aria-label="Classic palette: coral, orange, yellow, lime and blue">
+        <i><b style="background:#FF5A6E"></b><b style="background:#FFA23A"></b><b style="background:#FFD93D"></b></i><i><b style="background:#8BE04E"></b><b style="background:#2DC98A"></b><b style="background:#22C7E8"></b><b style="background:#3D7BFF"></b></i><i><b style="background:#9B5CF6"></b><b style="background:#FF7AC8"></b></i></div>
+        <h3>Classic</h3><p>The original bright and juicy set.</p><span class="tag">Included</span></article>
+      <article class="card pack"><div class="tubes" style="background:linear-gradient(#FFE9F4,#FFD0EA)" role="img" aria-label="Candy palette: bubblegum pink, peach, mint, lemon and lilac">
+        <i><b style="background:#FF8FCB"></b><b style="background:#FFB38A"></b><b style="background:#FFE27A"></b></i><i><b style="background:#9AF0C6"></b><b style="background:#8FE3FF"></b><b style="background:#B9A5FF"></b><b style="background:#FF6FA8"></b></i><i><b style="background:#FFC9E6"></b><b style="background:#C8F58C"></b></i></div>
+        <h3>Candy</h3><p>Sugar-sweet pastels with extra sparkle.</p><span class="tag">Colour pack</span></article>
+      <article class="card pack"><div class="tubes" style="background:linear-gradient(#EFE6FF,#D6C6FF)" role="img" aria-label="Jewel palette: ruby, amber, emerald, sapphire and amethyst">
+        <i><b style="background:#E0245E"></b><b style="background:#F29D1B"></b><b style="background:#13A66B"></b></i><i><b style="background:#1B6FE8"></b><b style="background:#8A3FE0"></b><b style="background:#0FB5B5"></b><b style="background:#E8C21B"></b></i><i><b style="background:#C2185B"></b><b style="background:#3E4FD6"></b></i></div>
+        <h3>Jewel</h3><p>Rich, deep gemstone tones that glow.</p><span class="tag">Colour pack</span></article>
+      <article class="card pack"><div class="tubes" style="background:linear-gradient(#FFF3D1,#FFD8B0)" role="img" aria-label="Sorbet palette: raspberry, tangerine, lime, blueberry and peach">
+        <i><b style="background:#F2547D"></b><b style="background:#FF9F55"></b><b style="background:#F7E15A"></b></i><i><b style="background:#8EDB6B"></b><b style="background:#4DD0C1"></b><b style="background:#6E9CFF"></b><b style="background:#B77CF2"></b></i><i><b style="background:#FFB5A0"></b><b style="background:#FF7AA8"></b></i></div>
+        <h3>Sorbet</h3><p>Cool, fruity and refreshing.</p><span class="tag">Colour pack</span></article>
+    </div>
+    <div class="card cb" style="text-align:left">
+      <div><h3>Colour-blind symbols, built in</h3><p class="lead" style="margin-top:8px;font-size:1.05rem">Turn on symbols and every colour gets its own shape, so each liquid is easy to tell apart.</p></div>
+      <div class="sw" role="img" aria-label="Colour swatches each marked with a different symbol">
+        <span style="background:#FF5A6E"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg></span>
+        <span style="background:#FFA23A"><svg viewBox="0 0 24 24"><path d="M12 5l8 14H4z"/></svg></span>
+        <span style="background:#8BE04E"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></span>
+        <span style="background:#22C7E8"><svg viewBox="0 0 24 24"><path d="M12 4l8 8-8 8-8-8z"/></svg></span>
+        <span style="background:#9B5CF6"><svg viewBox="0 0 24 24"><use href="#st"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="daily pad" id="rewards">
+  <div class="wrap">
+    <div class="dgrid">
+      <div>
+        <span class="eyebrow">Daily rewards</span>
+        <h2>Come back for treats</h2>
+        <p class="lead">A seven-day reward ladder grows the longer your streak, finishing with a big treasure chest. Chests also pop up every 5 levels as you play.</p>
+        <ul class="checks"><li>Open the app daily to climb the ladder</li><li>Spend coins on hints, extra tubes and colour packs</li><li>Optional rewarded videos for bonus coins, never forced</li></ul>
+      </div>
+      <div>
+        <div class="ladder" role="list" aria-label="Seven day reward ladder">
+          <div class="day on" role="listitem">Day 1<svg viewBox="0 0 48 48" style="width:33px;height:33px" aria-hidden="true"><circle cx="24" cy="26" r="18" fill="#E08A00"/><circle cx="24" cy="23" r="18" fill="#FFD93D" stroke="#fff" stroke-width="3"/><circle cx="24" cy="23" r="11" fill="none" stroke="#E5A100" stroke-width="3"/><path d="M12 15q5-6 12-6" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+<div class="day" role="listitem">Day 2<svg viewBox="0 0 48 48" style="width:36px;height:36px" aria-hidden="true"><circle cx="24" cy="26" r="18" fill="#E08A00"/><circle cx="24" cy="23" r="18" fill="#FFD93D" stroke="#fff" stroke-width="3"/><circle cx="24" cy="23" r="11" fill="none" stroke="#E5A100" stroke-width="3"/><path d="M12 15q5-6 12-6" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+<div class="day" role="listitem">Day 3<svg viewBox="0 0 48 48" style="width:39px;height:39px" aria-hidden="true"><circle cx="24" cy="26" r="18" fill="#E08A00"/><circle cx="24" cy="23" r="18" fill="#FFD93D" stroke="#fff" stroke-width="3"/><circle cx="24" cy="23" r="11" fill="none" stroke="#E5A100" stroke-width="3"/><path d="M12 15q5-6 12-6" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+<div class="day" role="listitem">Day 4<svg viewBox="0 0 48 48" style="width:42px;height:42px" aria-hidden="true"><circle cx="24" cy="26" r="18" fill="#E08A00"/><circle cx="24" cy="23" r="18" fill="#FFD93D" stroke="#fff" stroke-width="3"/><circle cx="24" cy="23" r="11" fill="none" stroke="#E5A100" stroke-width="3"/><path d="M12 15q5-6 12-6" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+<div class="day" role="listitem">Day 5<svg viewBox="0 0 48 48" style="width:45px;height:45px" aria-hidden="true"><circle cx="24" cy="26" r="18" fill="#E08A00"/><circle cx="24" cy="23" r="18" fill="#FFD93D" stroke="#fff" stroke-width="3"/><circle cx="24" cy="23" r="11" fill="none" stroke="#E5A100" stroke-width="3"/><path d="M12 15q5-6 12-6" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+<div class="day" role="listitem">Day 6<svg viewBox="0 0 48 48" style="width:48px;height:48px" aria-hidden="true"><circle cx="24" cy="26" r="18" fill="#E08A00"/><circle cx="24" cy="23" r="18" fill="#FFD93D" stroke="#fff" stroke-width="3"/><circle cx="24" cy="23" r="11" fill="none" stroke="#E5A100" stroke-width="3"/><path d="M12 15q5-6 12-6" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+<div class="day chest" role="listitem"><svg viewBox="0 0 64 64" aria-hidden="true" class="wiggle"><ellipse cx="32" cy="58" rx="22" ry="4" fill="#06324A" opacity=".15"/><rect x="8" y="22" width="48" height="34" rx="9" fill="#FFD93D" stroke="#fff" stroke-width="4"/><path d="M8 34h48" stroke="#C76A00" stroke-width="4"/><path d="M10 26c0-9 10-14 22-14s22 5 22 14z" fill="#FF5A6E" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><rect x="26" y="29" width="12" height="14" rx="4" fill="#FFA23A" stroke="#C76A00" stroke-width="3"/><path d="M16 20q6-5 14-6" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span>Day 7<br>Chest!</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wave"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFE0A8" d="M0 70c200-60 340-50 520-10s340 40 520 0 280-30 400 10v50H0z"/></svg></div>
+</section>
+
+<section class="faq pad" id="faq">
+  <div class="wrap center">
+    <span class="eyebrow">Questions</span>
+    <h2>Good to know</h2>
+    <div class="qs" style="text-align:left">
+      <details><summary>Is Hue Pour really free?</summary><p>Yes. It is free to play and supported by ads: a banner, an ad between some levels, and optional rewarded videos you can choose to watch for extras.</p></details>
+      <details><summary>Do I need an internet connection?</summary><p>No. Hue Pour works fully offline, so you can play on a plane, a train or anywhere without signal.</p></details>
+      <details><summary>Do I need to create an account?</summary><p>Never. There is no sign-up and no personal details are asked for. Your progress stays on your device.</p></details>
+      <details><summary>How do the pouring rules work?</summary><p>Tap a tube, then tap another. The top colour pours onto the same colour, or into an empty tube. Each tube holds four. You win when every tube is a single colour.</p></details>
+      <details><summary>What if I get stuck?</summary><p>Undo is unlimited and free. You can also use hints, add an extra tube with coins, or skip a level after watching an optional video.</p></details>
+      <details><summary>Is it colour-blind friendly?</summary><p>Yes. Switch on colour-blind symbols in settings and each colour gets its own shape.</p></details>
+      <details><summary>Which devices does it run on?</summary><p>Hue Pour is made for iPhone. It is coming soon to the App Store.</p></details>
+    </div>
+  </div>
+  <div class="wave"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#5EE6D2" d="M0 60c160 50 340 50 520 10s340-50 520-10 280 40 400 0v60H0z"/></svg></div>
+</section>
+
+<section class="cta" id="get">
+  <div class="bubbles" aria-hidden="true"></div>
+  <div class="wrap z">
+    <img class="ic" src="assets/icon-512.png" alt="Hue Pour app icon" width="120" height="120">
+    <h2>Ready to pour?</h2>
+    <p class="lead">Hue Pour is on its way to the App Store. Grab a calm moment, it is going to be worth the wait.</p>
+    <div class="ctas">
+      <span class="store" role="img" aria-label="Coming soon to the App Store">
+        <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.300 0 2.100-1.100 2.800-2.300.9-1.300 1.300-2.500 1.300-2.600-.1 0-2.500-1-2.500-3.800zM14.200 5.800c.6-.8 1.100-1.800.9-2.800-.9 0-2 .6-2.700 1.400-.6.700-1.100 1.700-.9 2.700 1 .1 2-.5 2.700-1.300z"/></svg>
+        <span><small>Coming soon to the</small><b>App Store</b></span>
+      </span>
+    </div>
+  </div>
+  <div class="wave"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#7DB8FF" d="M0 70c180-50 360-40 540 0s360 50 540 10 240-40 360-10v50H0z"/></svg></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links"><a href="privacy.html">Privacy policy</a><a href="#how">How to play</a><a href="#faq">FAQ</a></div>
+    <p>&copy; 2026 Hue Pour. Made for calm moments.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // bubbles
+  document.querySelectorAll('.bubbles').forEach(function(box,k){
+    for(var i=0;i<14;i++){
+      var s=10+((i*37+k*13)%44), b=document.createElement('i');
+      b.style.cssText='width:'+s+'px;height:'+s+'px;left:'+((i*61+k*17)%97)+'%;animation-duration:'+(11+(i*7)%13)+'s;animation-delay:-'+((i*3)%14)+'s';
+      box.appendChild(b);
+    }
+  });
+  // demo
+  var COL={C:'#FF5A6E',Y:'#8BE04E',B:'#3D7BFF'};
+  var START=['CYBC','BCYB','YBCY','',''];
+  var MOVES=[[0,3],[1,0],[2,1],[2,3],[0,2],[1,0],[1,3],[2,1],[0,2],[0,3]];
+  var board=document.getElementById('board'),win=document.getElementById('win'),mv=document.getElementById('mv');
+  var tubes=[],liqs=[],state,stream,run=0;
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  function build(){
+    board.innerHTML='';tubes=[];liqs=[];
+    START.forEach(function(){var t=document.createElement('div');t.className='tube';var l=document.createElement('div');l.className='liq';t.appendChild(l);board.appendChild(t);tubes.push(t);liqs.push(l)});
+    stream=document.createElement('div');stream.className='stream';board.appendChild(stream);
+  }
+  function layer(c){var d=document.createElement('div');d.className='L';d.style.background=COL[c];return d}
+  function render(i){liqs[i].innerHTML='';state[i].split('').forEach(function(c){liqs[i].appendChild(layer(c))})}
+  function reset(){state=START.slice();mv.textContent='0';tubes.forEach(function(t,i){t.style.transform='';render(i)});}
+  function topN(s){var n=0;while(n<s.length&&s[s.length-1-n]===s[s.length-1])n++;return n}
+  async function pour(a,b,id){
+    var src=tubes[a],dst=tubes[b],c=state[a].slice(-1),n=Math.min(topN(state[a]),4-state[b].length);
+    src.classList.add('up','mv');await sleep(320);if(id!==run)return;
+    var w=src.offsetWidth,H=src.offsetHeight,side=b>a?1:-1,th=60*Math.PI/180;
+    var dCx=dst.offsetLeft+w/2,sCx=src.offsetLeft+w/2;
+    var lipY=dst.offsetTop-20,oY=lipY-(w/2)*Math.sin(th);
+    var oX=dCx-side*(w/2)*Math.cos(th);
+    src.classList.remove('up');
+    src.style.transform='translate('+(oX-sCx)+'px,'+(oY-src.offsetTop)+'px) rotate('+(side*60)+'deg)';
+    await sleep(650);if(id!==run)return;
+    var lvlTop=dst.offsetTop+H-(state[b].length+n)*(H/4);
+    stream.style.background=COL[c];stream.style.left=(dCx-3.5)+'px';stream.style.top=lipY+'px';stream.style.height=(lvlTop-lipY+6)+'px';
+    stream.classList.add('on');
+    var ls=liqs[a].children;for(var k=0;k<n;k++){ls[ls.length-1-k].style.height='0'}
+    for(var k2=0;k2<n;k2++){var e=layer(c);e.style.height='0';liqs[b].appendChild(e);(function(e){requestAnimationFrame(function(){requestAnimationFrame(function(){e.style.height='25%'})})})(e)}
+    await sleep(760);if(id!==run)return;
+    stream.classList.remove('on');
+    state[a]=state[a].slice(0,-n);state[b]+=new Array(n+1).join(c);
+    render(a);render(b);mv.textContent=+mv.textContent+1;
+    await sleep(160);
+    src.style.transform='';await sleep(620);src.classList.remove('mv');
+  }
+  function burst(){
+    var cols=['#FF5A6E','#FFD93D','#8BE04E','#3D7BFF','#FF7AC8','#22C7E8'];
+    for(var i=0;i<26;i++){var p=document.createElement('i');p.className='conf';var a=Math.random()*6.28,r=70+Math.random()*90;
+      p.style.cssText='background:'+cols[i%6]+';--x:'+Math.cos(a)*r+'px;--y:'+(Math.sin(a)*r-10)+'px;--r:'+(Math.random()*540)+'deg;'+(i%3?'':'border-radius:50%');
+      win.parentNode.appendChild(p);setTimeout(function(p){return function(){p.remove()}}(p),1500)}
+  }
+  async function loop(){
+    var id=++run;build();reset();
+    if(RM){// static, partially solved frame
+      state=['CCCC','YYYB','BBYY','B',''];state=['CCCC','YYYY','BBBB','',''];state[0]='CCCC';reset();state=['CCCC','YBBY','BBY','Y',''];tubes.forEach(function(t,i){render(i)});return;}
+    await sleep(900);
+    while(id===run){
+      for(var i=0;i<MOVES.length;i++){if(id!==run)return;await pour(MOVES[i][0],MOVES[i][1],id);await sleep(220)}
+      if(id!==run)return;
+      win.classList.add('show');burst();await sleep(2400);win.classList.remove('show');await sleep(500);
+      reset();await sleep(900);
+    }
+  }
+  var vis=true;
+  loop();
+  if('IntersectionObserver' in window&&!RM){
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!vis){vis=true;loop()}else if(!v&&vis){vis=false;run++}},{threshold:.05}).observe(document.querySelector('.phone'));
+  }
+})();
+</script>
+</body>
+</html>
